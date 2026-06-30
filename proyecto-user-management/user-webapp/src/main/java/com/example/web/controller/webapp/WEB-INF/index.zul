@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+<window title="Sistema de Gestión de Usuarios" border="normal" width="100%" height="100%"
+        apply="com.example.web.controller.UserController"
+        id="mainWindow">
+
+    <vlayout spacing="10" width="100%" height="100%" vflex="1">
+        
+        <hlayout width="100%" spacing="10" style="padding: 10px; background: #f0f0f0;">
+            <textbox id="searchBox" placeholder="Buscar usuarios..." width="300px"/>
+            <button id="searchButton" label="Buscar"/>
+            <space/>
+            <button id="addButton" label="Agregar Usuario" style="color: green;"/>
+            <button id="editButton" label="Editar" disabled="true"/>
+            <button id="deleteButton" label="Eliminar" disabled="true" style="color: red;"/>
+        </hlayout>
+        
+        <listbox id="userListbox" vflex="1" width="100%" 
+                 checkmark="true" multiple="false" 
+                 emptyMessage="No hay usuarios registrados">
+            
+            <listhead>
+                <listheader label="ID" width="60px" align="center"/>
+                <listheader label="Usuario" width="150px"/>
+                <listheader label="Email" width="200px"/>
+                <listheader label="Nombre Completo" width="200px"/>
+                <listheader label="Rol" width="100px" align="center"/>
+                <listheader label="Estado" width="80px" align="center"/>
+            </listhead>
+            
+        </listbox>
+        
+        <hlayout width="100%" style="padding: 5px; background: #f8f8f8; border-top: 1px solid #ddd;">
+            <label id="totalUsersLabel" value="Total: 0 usuarios"/>
+            <space/>
+            <label value="Desarrollado con ZK Framework"/>
+        </hlayout>
+        
+    </vlayout>
+    
+    <window id="userDialog" title="Usuario" border="normal" 
+            width="500px" position="center" 
+            closable="true" visible="false" 
+            mode="modal">
+        
+        <vlayout spacing="10" width="100%" style="padding: 15px;">
+            
+            <grid width="100%">
+                <columns>
+                    <column width="120px"/>
+                    <column/>
+                </columns>
+                
+                <rows>
+                    <row>
+                        <label value="Usuario:" style="font-weight: bold;"/>
+                        <textbox id="usernameTxt" hflex="1" maxlength="50"/>
+                    </row>
+                    <row>
+                        <label value="Email:" style="font-weight: bold;"/>
+                        <textbox id="emailTxt" hflex="1" maxlength="100" type="email"/>
+                    </row>
+                    <row>
+                        <label value="Contraseña:" style="font-weight: bold;"/>
+                        <textbox id="passwordTxt" hflex="1" type="password" maxlength="100"/>
+                    </row>
+                    <row>
+                        <label value="Nombre Completo:" style="font-weight: bold;"/>
+                        <textbox id="fullNameTxt" hflex="1" maxlength="100"/>
+                    </row>
+                    <row>
+                        <label value="Rol:" style="font-weight: bold;"/>
+                        <combobox id="roleCmb" hflex="1">
+                            <comboitem label="USER"/>
+                            <comboitem label="ADMIN"/>
+                            <comboitem label="MANAGER"/>
+                        </combobox>
+                    </row>
+                    <row>
+                        <label value="Activo:" style="font-weight: bold;"/>
+                        <checkbox id="activeChk" checked="true"/>
+                    </row>
+                </rows>
+            </grid>
+            
+            <hlayout width="100%" spacing="10" style="margin-top: 15px;" align="center">
+                <button id="saveButton" label="Guardar" style="color: green; font-weight: bold;"/>
+                <button id="cancelButton" label="Cancelar"/>
+            </hlayout>
+            
+        </vlayout>
+    </window>
+    
+</window>
+
+</zk>
